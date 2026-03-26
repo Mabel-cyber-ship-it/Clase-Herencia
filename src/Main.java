@@ -103,6 +103,9 @@ void main() {
                 op = teclado.nextInt();
                 switch (op) {
                     case 1: {
+                        System.out.print("""
+                        Empleados Administrativos. 
+                        """);
                         for (Empleado e : listEmpleado) {
                             if (e instanceof EmpleadoAdministrativo) {
                                 System.out.println(e);
@@ -111,6 +114,9 @@ void main() {
                         break;
                     }
                     case 2: {
+                        System.out.print("""
+                        Empleados Ventas.
+                        """);
                         for (Empleado e : listEmpleado) {
                             if (e instanceof EmpleadoVentas) {
                                 System.out.println(e);
@@ -119,6 +125,9 @@ void main() {
                         break;
                     }
                     case 3: {
+                        System.out.print("""
+                        Empleados Horas.
+                        """);
                         for (Empleado e : listEmpleado) {
                             if (e instanceof EmpleadoHoras) {
                                 System.out.println(e);
@@ -130,6 +139,9 @@ void main() {
                 break;
             }
             case 6: {
+                System.out.print("""
+                        Buscar Empleado. 
+                        """);
                 System.out.print("Ingrese la identificación a buscar: ");
                 String idBuscar = teclado.next();
 
