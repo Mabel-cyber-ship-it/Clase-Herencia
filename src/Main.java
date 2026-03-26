@@ -1,5 +1,4 @@
 void main() {
-
     List<Empleado> listEmpleado = new ArrayList<>();
     Scanner teclado= new Scanner(System.in);
 
@@ -7,19 +6,21 @@ void main() {
     do{
         System.out.println("""
                         MENU PRINCIPAL: 
-                        1. Empleado.
-                        2. Empleado Horas.
-                        3. Empleado Ventas.
-                        4. Empleado Administrativo.
+                        1. Registrar Empleados Administrativos.
+                        2. Registrar Empleados Ventas.
+                        3. Registrar Empleados Horas.
+                        4. Mostrar todo los Empleados.
+                        5. Mostrar Empleado por Tipo: 
+                        6. Buscar Empleado:
                         """);
         System.out.print("Ingrese una opción: ");
         op = teclado.nextInt();
 
-        switch (op){
+        switch (op) {
             case 1: {
                 System.out.print("""
-                    Empleado. 
-                    """);
+                        Empleados Administrativos.
+                        """);
                 System.out.print("Digite su Identificación: ");
                 String identificacion = teclado.next();
                 System.out.print("Escriba su Nombre: ");
@@ -28,37 +29,18 @@ void main() {
                 int edad = teclado.nextInt();
                 System.out.print("Digite su Salario Base: ");
                 double salarioBase = teclado.nextDouble();
+                System.out.print("Bonificación Fija: ");
+                double bonificacionFija = teclado.nextDouble();
 
-                Empleado m1 = new Empleado(identificacion, nombre, edad, salarioBase);
+                Empleado m1 = new EmpleadoAdministrativo(identificacion, nombre, edad, salarioBase, bonificacionFija);
                 listEmpleado.add(m1);
                 break;
             }
+
             case 2: {
                 System.out.print("""
-                Empleado Horas. 
-                """);
-                System.out.print("Digite su Identificación: ");
-                String identificacion = teclado.next();
-                System.out.print("Escriba su Nombre: ");
-                String nombre = teclado.next();
-                System.out.print("Ingrese la Edad: ");
-                int edad = teclado.nextInt();
-                System.out.print("Digite su Salario Base: ");
-                double salarioBase = teclado.nextDouble();
-                System.out.print("Horas trabajadas: ");
-                double horasTrabajadas = teclado.nextDouble();
-                System.out.print("Valor hora: ");
-                double valorHora = teclado.nextDouble();
-
-                Empleado m2 = new EmpleadoHoras(identificacion, nombre, edad, salarioBase, horasTrabajadas, valorHora);
-                listEmpleado.add(m2);
-                break;
-            }
-
-            case 3: {
-                System.out.print("""
-                Empleado Ventas.
-                """);
+                        Empleados Ventas.
+                        """);
                 System.out.print("Digite su Identificación: ");
                 String identificacion = teclado.next();
                 System.out.print("Escriba su Nombre: ");
@@ -72,15 +54,16 @@ void main() {
                 System.out.print("Comision: ");
                 int comision = teclado.nextInt();
 
-                Empleado m3 = new EmpleadoVentas(identificacion, nombre, edad, salarioBase, totalVentas, comision);
-                listEmpleado.add(m3);
+                Empleado m2 = new EmpleadoVentas(identificacion, nombre, edad, salarioBase, totalVentas, comision);
+                listEmpleado.add(m2);
                 break;
+
             }
 
-            case 4: {
+            case 3: {
                 System.out.print("""
-                Empleado Administrativo.
-                 """);
+                        Empleados Horas. 
+                        """);
                 System.out.print("Digite su Identificación: ");
                 String identificacion = teclado.next();
                 System.out.print("Escriba su Nombre: ");
@@ -89,32 +72,95 @@ void main() {
                 int edad = teclado.nextInt();
                 System.out.print("Digite su Salario Base: ");
                 double salarioBase = teclado.nextDouble();
-                System.out.print("Bonificación Fija: ");
-                double bonificacionFija = teclado.nextDouble();
+                System.out.print("Horas trabajadas: ");
+                double horasTrabajadas = teclado.nextDouble();
+                System.out.print("Valor hora: ");
+                double valorHora = teclado.nextDouble();
 
-                Empleado m4 = new EmpleadoAdministrativo(identificacion, nombre, edad, salarioBase, bonificacionFija);
-                listEmpleado.add(m4);
+                Empleado m3 = new EmpleadoHoras(identificacion, nombre, edad, salarioBase, horasTrabajadas, valorHora);
+                listEmpleado.add(m3);
                 break;
             }
 
+            case 4: {
+                System.out.print("""
+                        Todos los Empleados. 
+                        """);
+                for (Empleado e : listEmpleado) {
+                    System.out.println(e);
+                }
+                break;
+            }
+
+            case 5: {
+                System.out.println("""
+                        Mostrar Empleado por Tipo: 
+                        1. Empleados Administrativos.
+                        2. Empleados Ventas.
+                        3. Empleados Horas.
+                        """);
+                System.out.print("Ingrese una opción: ");
+                op = teclado.nextInt();
+                switch (op) {
+                    case 1: {
+                        for (Empleado e : listEmpleado) {
+                            if (e instanceof EmpleadoAdministrativo) {
+                                System.out.println(e);
+                            }
+                        }
+                        break;
+                    }
+                    case 2: {
+                        for (Empleado e : listEmpleado) {
+                            if (e instanceof EmpleadoVentas) {
+                                System.out.println(e);
+                            }
+                        }
+                        break;
+                    }
+                    case 3: {
+                        for (Empleado e : listEmpleado) {
+                            if (e instanceof EmpleadoHoras) {
+                                System.out.println(e);
+                            }
+                        }
+                        break;
+                    }
+                }
+                break;
+            }
+            case 6: {
+                System.out.print("Ingrese la identificación a buscar: ");
+                String idBuscar = teclado.next();
+
+                boolean encontrado = false;
+
+                for (Empleado e : listEmpleado) {
+                    if (e.getIdentificacion().equals(idBuscar)) {
+                        System.out.println("EMPLEADO ENCONTRADO.");
+                        e.mostrarInformacion();
+                        System.out.println("Salario Final: " + e.calcularSalarioF());
+                        System.out.println("Salario con aumento: " + e.aumentarSalario());
+
+                        if (e.validarMayor()) {
+                            System.out.println("Es mayor de edad.");
+                        } else {
+                            System.out.println("Es menor de edad.");
+                        }
+                        encontrado = true;
+                        break;
+                    }
+                }
+                if (!encontrado) {
+                    System.out.println("Error, Empleado no encontrado.");
+                }
+                break;
+            }
             default:
                 System.out.println("Opción no válida. Intente de nuevo.");
         }
-    } while (op != 5);
+    } while (op != 7);
 
     System.out.println("Programa finalizado.");
 
-
-    Empleado e1 = new Empleado("e1060296399", "Mabel", 20, 2000000);
-
-    EmpleadoAdministrativo ea1 = new EmpleadoAdministrativo("ea123456783", "Jorge", 35, 3000000, 3);
-
-    EmpleadoVentas ev1 = new EmpleadoVentas("ev1278548934", "Samuel", 27, 4560000, 67, 6 );
-
-    EmpleadoHoras eh1 = new EmpleadoHoras("eh34567829", "Sara", 28, 7890000, 72, 100000 );
-
-    System.out.println(e1.toString());
-    System.out.println(ea1.toString());
-    System.out.println(ev1.toString());
-    System.out.println(eh1.toString());
 }

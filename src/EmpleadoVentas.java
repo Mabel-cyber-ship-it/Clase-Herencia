@@ -43,5 +43,16 @@ public class EmpleadoVentas extends Empleado{
         System.out.println("Comision: " + comision);
         System.out.println("Total Ventas: " + totalVentas);
     }
+    public double calcularSalarioF() {
+        return salarioBase;
+    }
+
+    public boolean validarMayor() {
+        return edad >= 18;
+    }
+
+    public double aumentarSalario() {
+        return salarioBase * 1.1; // aumento del 10%
+    }
 
 }

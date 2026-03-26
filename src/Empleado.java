@@ -1,7 +1,7 @@
 public class Empleado {
     protected String identificacion;
-    protected  String nombre;
-    protected  int edad;
+    protected String nombre;
+    protected int edad;
     protected double salarioBase;
 
     public Empleado() {
@@ -46,6 +46,7 @@ public class Empleado {
         this.salarioBase = salarioBase;
     }
 
+
     @Override
     public String toString() {
         return "Empleado{" +
@@ -56,10 +57,23 @@ public class Empleado {
                 '}';
     }
 
-    public void mostrarInformacion(){
-        System.out.println("Identificacion: " + identificacion );
-        System.out.println("Nombre: " + nombre );
-        System.out.println("Edad: " + edad );
+
+    public void mostrarInformacion() {
+        System.out.println("Identificacion: " + identificacion);
+        System.out.println("Nombre: " + nombre);
+        System.out.println("Edad: " + edad);
         System.out.println("Salario Base: " + salarioBase);
     }
+    public double calcularSalarioF() {
+        return salarioBase;
+    }
+
+    public boolean validarMayor() {
+        return edad >= 18;
+    }
+
+    public double aumentarSalario() {
+        return salarioBase * 1.1; // aumento del 10%
+    }
+
 }

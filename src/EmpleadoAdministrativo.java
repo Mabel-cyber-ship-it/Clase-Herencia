@@ -33,4 +33,15 @@ public class EmpleadoAdministrativo extends Empleado {
         System.out.println("Salario Base: " + salarioBase);
         System.out.println("Bonificacion Fija: " + bonificacionFija);
     }
+    public double calcularSalarioF() {
+        return salarioBase;
+    }
+
+    public boolean validarMayor() {
+        return edad >= 18;
+    }
+
+    public double aumentarSalario() {
+        return salarioBase * 1.1; // aumento del 10%
+    }
 }
